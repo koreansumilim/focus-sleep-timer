@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://koreansumilim.github.io/focus-sleep-timer/sitemap.xml

@@ -1,0 +1,20 @@
+{
+  "name": "하루숨 — 백색소음기 · 시각 타이머 · 플립 탁상시계",
+  "short_name": "하루숨",
+  "description": "실시간 합성 백색소음 7종, 색이 줄어드는 시각 타이머, 큰 플립 탁상시계를 한 화면에 모은 무료 웹툴.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#04040A",
+  "theme_color": "#FBF8FF",
+  "categories": ["utilities", "lifestyle", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

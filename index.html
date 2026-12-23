@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>하루숨 — 백색소음기 · 시각 타이머 · 플립 탁상시계 (무료 웹툴)</title>
+  <meta name="description" content="설치·가입 없이 브라우저에서 바로 쓰는 무료 웹툴. 화이트·핑크·브라운 노이즈와 빗소리·파도·심장소리·쉬 소리를 실시간으로 합성하는 수면 백색소음기, 색이 줄어드는 시각 타이머, 큰 플립 탁상시계를 한 화면에 모았어요.">
+  <meta name="keywords" content="백색소음기, 백색소음, 아기 백색소음, 수면 사운드, 시각 타이머, 타임타이머, 플립시계, 플립 탁상시계, 집중 타이머, 뽀모도로, 화이트노이즈, 핑크노이즈, 브라운노이즈, 무료 웹툴">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <meta name="theme-color" content="#FBF8FF">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://koreansumilim.github.io/focus-sleep-timer/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="하루숨">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="하루숨 — 백색소음기 · 시각 타이머 · 플립 탁상시계">
+  <meta property="og:description" content="자는 밤의 백색소음기, 집중하는 낮의 시각 타이머, 흐르는 시간을 보여주는 플립 탁상시계. 설치 없이 브라우저에서 바로 쓰는 무료 웹툴.">
+  <meta property="og:url" content="https://koreansumilim.github.io/focus-sleep-timer/">
+  <meta property="og:image" content="https://koreansumilim.github.io/focus-sleep-timer/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="하루숨 — 백색소음기 · 시각 타이머 · 플립 탁상시계">
+  <meta name="twitter:description" content="실시간 합성 백색소음 7종 + 색이 줄어드는 시각 타이머 + 큰 플립 탁상시계. 무료 웹툴.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/focus-sleep-timer/previews/og.png">
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "하루숨",
+    "alternateName": "Harusum — 백색소음기 · 시각 타이머 · 플립 탁상시계",
+    "url": "https://koreansumilim.github.io/focus-sleep-timer/",
+    "description": "실시간 합성 백색소음기(화이트·핑크·브라운·빗소리·파도·심장소리·쉬), 색이 줄어드는 시각 타이머, 큰 플립 탁상시계를 한 화면에 모은 무료 웹툴.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any (modern web browser)",
+    "browserRequirements": "Requires JavaScript and Web Audio API",
+    "inLanguage": "ko",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+    "featureList": [
+      "Web Audio API 실시간 합성 백색소음 7종과 개별 볼륨 믹서",
+      "자동 페이드아웃 타이머(15·30·60분·계속)",
+      "색이 줄어드는 시각 타이머 프리셋과 직접 설정",
+      "플립 탁상시계와 백색소음 미니 버튼",
+      "오늘의 집중 기록(localStorage)",
+      "화면 켜둠(Wake Lock)과 PWA 설치"
+    ],
+    "publisher": { "@type": "Organization", "name": "KJI Studio" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "백색소음은 아기에게 안전한가요?", "acceptedAnswer": { "@type": "Answer", "text": "거리·볼륨·시간을 지키면 수면 보조 도구로 쓸 수 있어요. AAP는 기기를 아기에게서 멀리 두고, 볼륨을 낮추고, 사용 시간을 8시간 미만으로 제한하도록 권고합니다. 아기 귀 위치에서 50 dB 이하를 목표로 하고 최대 볼륨은 쓰지 마세요." } },
+      { "@type": "Question", "name": "어떤 소리부터 들려주면 좋을까요?", "acceptedAnswer": { "@type": "Answer", "text": "정답은 없어요. 핑크·브라운 노이즈는 고주파가 적어 부드럽게 들리고, 빗소리·파도·심장소리는 수면 루틴으로 쓰기 좋아요. 아이가 놀라지 않는 소리부터 작은 볼륨으로 시작해 보세요." } },
+      { "@type": "Question", "name": "음원 파일을 다운로드하나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 소리는 브라우저의 Web Audio API로 기기 안에서 실시간 합성해요. 음원 파일이 없어서 페이지가 가볍고, 서버로 아무 데이터도 보내지 않아요." } },
+      { "@type": "Question", "name": "화면을 끄면 소리가 계속되나요?", "acceptedAnswer": { "@type": "Answer", "text": "브라우저와 기기 설정에 따라 달라요. 화면이 꺼지거나 다른 앱으로 전환되면 브라우저가 소리를 멈출 수 있어요. 상단의 ‘화면 켜둠’(Wake Lock)을 켜 두거나, 브라우저 메뉴에서 ‘홈 화면에 추가’로 설치해 두면 더 안정적이에요." } },
+      { "@type": "Question", "name": "시각 타이머는 어떻게 쓰나요?", "acceptedAnswer": { "@type": "Answer", "text": "아이에게는 ‘5분만 더!’ 같은 짧은 프리셋을, 어른 집중에는 25분·50분 또는 직접 입력을 쓰세요. 남은 시간이 색깔 원으로 줄어들어 한눈에 남은 시간을 알 수 있고, 끝나면 알림음이나 화면 깜빡임으로 알려줘요." } },
+      { "@type": "Question", "name": "집중 기록은 어디에 저장되나요?", "acceptedAnswer": { "@type": "Answer", "text": "이 브라우저의 localStorage에만 저장돼요. 회원가입이나 서버 전송은 없고, ‘오늘 기록 지우기’로 언제든 지울 수 있어요." } },
+      { "@type": "Question", "name": "플립시계는 어디에 두면 좋나요?", "acceptedAnswer": { "@type": "Answer", "text": "아이패드·태블릿·서브모니터를 거치대에 세워 시계 화면으로 띄워 두세요. ‘전체화면’ 버튼으로 꽉 차게 볼 수 있고, 미니 버튼으로 백색소음을 바로 켜고 끌 수 있어요." } },
+      { "@type": "Question", "name": "백색소음을 매일 밤 켜 두어도 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "소아과 의사들은 낮잠 재우기나 낯선 곳에서처럼 필요할 때만 쓰고, 깨어 있을 때는 끄기를 권해요. 아기가 스스로 잠드는 힘을 기르도록 사용 시간을 조금씩 줄여 보세요." } }
+    ]
+  }
+  </script>
+</head>
+<body data-mode="timer" data-noise="off">
+  <div class="aurora" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="blob blob-d"></span>
+  </div>
+
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+          <defs>
+            <linearGradient id="bm-grad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#C3B2FF"/>
+              <stop offset="0.55" stop-color="#FFB9D2"/>
+              <stop offset="1" stop-color="#FFE3A6"/>
+            </linearGradient>
+          </defs>
+          <circle cx="20" cy="20" r="19" fill="url(#bm-grad)"/>
+          <path d="M23.5 9.5a11.2 11.2 0 1 0 7.2 16.2A9.4 9.4 0 0 1 23.5 9.5Z" fill="#FFF9EC"/>
+          <circle cx="28.2" cy="13.4" r="1.7" fill="#FFF9EC"/>
+          <circle cx="31.1" cy="18.8" r="1.1" fill="#FFF9EC"/>
+          <path d="M9.5 27.5c1.6-1.3 3.2-1.3 4.8 0s3.2 1.3 4.8 0 3.2-1.3 4.8 0" fill="none" stroke="#7B63D9" stroke-width="1.7" stroke-linecap="round" opacity="0.55"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong class="brand-name" data-i18n="brand.name">하루숨</strong>
+        <span class="brand-sub" data-i18n="brand.sub">잠 · 집중 · 시간</span>
+      </span>
+    </div>
+
+    <div class="header-actions">
+      <button class="np-pill" id="np-pill" type="button" hidden>
+        <span class="np-dot" aria-hidden="true"></span>
+        <span class="np-text" data-i18n="np.playing">수면 사운드 재생 중</span>
+      </button>
+      <button class="h-btn js-wake" id="wake-btn" type="button" aria-pressed="false">
+        <span class="h-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></g></svg>
+        </span>
+        <span class="h-label" id="wake-label" data-i18n="header.wake">화면 켜둠</span>
+      </button>
+      <button class="h-btn" id="fullscreen-btn" type="button" data-i18n-attr="aria-label:header.fullscreen,title:header.fullscreen">
+        <span class="h-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="h-label" data-i18n="header.fullscreen">전체화면</span>
+      </button>
+      <button class="h-btn lang-btn" id="lang-btn" type="button" aria-label="언어 바꾸기" data-i18n-attr="aria-label:header.langSwitch">EN</button>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="화면 모드">
+    <div class="tabs" role="tablist" aria-label="화면 모드" data-i18n-attr="aria-label:nav.aria">
+      <button class="tab" role="tab" id="tab-sleep" data-mode="sleep" type="button" aria-controls="panel-sleep" aria-selected="false" tabindex="-1">
+        <svg class="tab-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15.5 3.6a9 9 0 1 0 4.9 13.2 7.6 7.6 0 0 1-4.9-13.2Z" fill="currentColor"/></svg>
+        <span data-i18n="tab.sleep">수면</span>
+      </button>
+      <button class="tab" role="tab" id="tab-timer" data-mode="timer" type="button" aria-controls="panel-timer" aria-selected="true" tabindex="0">
+        <svg class="tab-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 12V5.6A6.4 6.4 0 0 1 18.4 12Z" fill="currentColor"/></svg>
+        <span data-i18n="tab.timer">타이머</span>
+      </button>
+      <button class="tab" role="tab" id="tab-clock" data-mode="clock" type="button" aria-controls="panel-clock" aria-selected="false" tabindex="-1">
+        <svg class="tab-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3.4" y="5" width="17.2" height="14" rx="3.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.4 12h17.2" stroke="currentColor" stroke-width="1.6" opacity=".5"/><path d="M8.6 9.2h2.2M13.2 9.2h2.2M8.6 15h2.2M13.2 15h2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span data-i18n="tab.clock">시계</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="app-main">
+
+    <!-- ============================ 1. 수면 모드 ============================ -->
+    <section class="panel panel-sleep" id="panel-sleep" role="tabpanel" aria-labelledby="tab-sleep" hidden>
+      <div class="sleep-inner">
+        <header class="sleep-hero">
+          <p class="sleep-kicker" data-i18n="sleep.kicker">수면 사운드</p>
+          <h1 class="sleep-title" data-i18n="sleep.title">불을 끄고, 소리만 남겨요</h1>
+          <p class="sleep-sub" data-i18n="sleep.sub">일곱 가지 소리를 브라우저가 기기 안에서 바로 합성해요. 음원 파일도, 서버 전송도 없어요.</p>
+        </header>
+
+        <div class="sleep-player">
+          <button class="power-btn" id="noise-toggle" type="button" aria-pressed="false" data-i18n-attr="aria-label:sleep.power.aria">
+            <span class="power-ring" aria-hidden="true"></span>
+            <svg class="power-ico power-ico-on" viewBox="0 0 24 24" width="46" height="46" aria-hidden="true" focusable="false"><path d="M12 3.2v8.6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M7.2 6.6a8 8 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <svg class="power-ico power-ico-off" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><rect x="6.5" y="6.5" width="11" height="11" rx="2.4" fill="currentColor"/></svg>
+          </button>
+          <div class="sleep-status">
+            <p class="sleep-state" id="noise-state">꺼짐 — 버튼을 눌러 시작해요</p>
+            <p class="sleep-remaining" id="fade-remaining">재생하면 타이머가 시작돼요</p>
+          </div>
+        </div>
+
+        <div class="sleep-block">
+          <div class="block-head">
+            <h2 class="block-title" data-i18n="sleep.fade.label">자동 페이드아웃</h2>
+          </div>
+          <div class="fade-row" role="group" aria-label="자동 페이드아웃" data-i18n-attr="aria-label:sleep.fade.label">
+            <button class="chip fade-chip" type="button" data-fade="15" aria-pressed="false" data-i18n="sleep.fade.15">15분</button>
+            <button class="chip fade-chip" type="button" data-fade="30" aria-pressed="false" data-i18n="sleep.fade.30">30분</button>
+            <button class="chip fade-chip" type="button" data-fade="60" aria-pressed="false" data-i18n="sleep.fade.60">60분</button>
+            <button class="chip fade-chip" type="button" data-fade="0" aria-pressed="false" data-i18n="sleep.fade.0">계속</button>
+          </div>
+          <p class="block-hint" data-i18n="sleep.fade.hint">고른 시간이 끝나기 전 마지막 20초 동안 서서히 작아지며 꺼져요.</p>
+        </div>
+
+        <div class="sleep-block">
+          <div class="block-head">
+            <h2 class="block-title" data-i18n="sleep.mix.label">추천 믹스</h2>
+          </div>
+          <div class="mix-row" role="group" aria-label="추천 믹스" data-i18n-attr="aria-label:sleep.mix.label">
+            <button class="chip mix-chip" type="button" data-mix="rainy"><span class="mix-emoji" aria-hidden="true">🌧️</span><span data-i18n="sleep.mix.rainy">비 오는 창가</span></button>
+            <button class="chip mix-chip" type="button" data-mix="cozy"><span class="mix-emoji" aria-hidden="true">🫧</span><span data-i18n="sleep.mix.cozy">포근한 밤</span></button>
+            <button class="chip mix-chip" type="button" data-mix="deep"><span class="mix-emoji" aria-hidden="true">🌙</span><span data-i18n="sleep.mix.deep">깊은 잠</span></button>
+            <button class="chip mix-chip" type="button" data-mix="calm"><span class="mix-emoji" aria-hidden="true">🤍</span><span data-i18n="sleep.mix.calm">쉬— 달래기</span></button>
+          </div>
+        </div>
+
+        <div class="sleep-block">
+          <div class="block-head">
+            <h2 class="block-title" data-i18n="sleep.mixer.label">사운드 믹서</h2>
+          </div>
+          <div class="mixer-grid" id="mixer-grid" role="group" aria-label="사운드 믹서" data-i18n-attr="aria-label:sleep.mixer.label"></div>
+          <p class="block-hint" data-i18n="sleep.mixer.hint">이름을 누르면 켜고 끌 수 있어요. 여러 소리를 겹쳐도 자동 음량 조절(리미터)을 거쳐요.</p>
+        </div>
+
+        <details class="guide" id="safety-guide">
+          <summary>
+            <span class="guide-ico" aria-hidden="true">♡</span>
+            <span data-i18n="sleep.guide.summary">아기 청력 안전 가이드 보기</span>
+            <span class="guide-chev" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="guide-body">
+            <h2 class="guide-title" data-i18n="sleep.guide.title">아기에게 백색소음을 들려줄 때</h2>
+            <p class="guide-lead" data-i18n="sleep.guide.lead">소아청소년과·청각 전문 기관이 공개한 권고를 요약했어요. 수면을 돕는 도구지만 거리·볼륨·시간을 지키지 않으면 아기 귀에는 부담이 될 수 있어요.</p>
+            <ol class="guide-list">
+              <li>
+                <span class="guide-num" aria-hidden="true">1</span>
+                <div>
+                  <h3 data-i18n="sleep.guide.dist.title">거리 — 침대에서 멀리, 최소 30 cm · 권장 7 ft(약 2 m)</h3>
+                  <p data-i18n="sleep.guide.dist.body">기기를 침대 안이나 레일 위에 두지 말고 아기 머리에서 최대한 멀리 두세요. Hugh et al.(2014)은 “가능한 한 멀리”, Hong et al.(2021)은 “침대 밖 최소 30 cm”를 권합니다. 소아청각 임상 안내에서는 7피트(약 2 m) 이상을 널리 권장해요.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-num" aria-hidden="true">2</span>
+                <div>
+                  <h3 data-i18n="sleep.guide.vol.title">볼륨 — 아기 귀 위치에서 50 dB 이하, 최저 볼륨부터</h3>
+                  <p data-i18n="sleep.guide.vol.body">신생아실 권장 소음 한도는 50 dBA(Hugh et al., 2014). 최대 볼륨으로 측정한 14개 제품 모두 30 cm에서 50 dBA를 넘었고, 3개는 85 dBA를 넘었어요. 아기 귀 위치에서 50 dB 이하를 목표로 하고, 절대 최대 볼륨을 쓰지 마세요.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-num" aria-hidden="true">3</span>
+                <div>
+                  <h3 data-i18n="sleep.guide.time.title">시간 — 8시간 미만, 잠들면 줄이기</h3>
+                  <p data-i18n="sleep.guide.time.body">AAP 2023 정책 성명은 수면 기기 사용 시간을 8시간 미만으로 제한하고, 볼륨을 낮추고, 기기를 아기에게서 떨어뜨리라고 권해요. 위의 페이드아웃 타이머로 자동으로 꺼지게 해 두세요.</p>
+                </div>
+              </li>
+              <li>
+                <span class="guide-num" aria-hidden="true">4</span>
+                <div>
+                  <h3 data-i18n="sleep.guide.env.title">낮에는 끄기 — 평소 소리를 들려주세요</h3>
+                  <p data-i18n="sleep.guide.env.body">아기가 깨어 있을 때는 백색소음을 끄고 평소 생활 소리와 말소리를 들려주세요. 배경 소음은 언어 발달에 필요한 말소리를 가릴 수 있어요.</p>
+                </div>
+              </li>
+            </ol>
+            <div class="guide-this">
+              <h3 data-i18n="sleep.guide.this.title">하루숨에서 지키는 것</h3>
+              <p data-i18n="sleep.guide.this.body">여러 소리를 겹쳐도 찌그러지지 않도록 출력을 자동으로 누르는 리미터(컴프레서)를 거쳐요. 그래도 실제 음량은 기기·스피커·거리에 따라 달라지니, 아기 방에서는 작게 시작해 주세요.</p>
+            </div>
+            <h3 class="src-title" data-i18n="sleep.guide.sources.title">출처</h3>
+            <ul class="src-list">
+              <li><a href="https://www.aap.org/en/patient-care/environmental-health/promoting-healthy-environments-for-children/noise/" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src1">AAP (American Academy of Pediatrics), Noise Exposure — 2024-01-11 갱신</span></a></li>
+              <li><a href="https://www.healthychildren.org/English/safety-prevention/all-around/Pages/how-noise-affects-your-child.aspx" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src2">HealthyChildren.org (AAP), How Noise Affects Children — 2023-10-20</span></a></li>
+              <li><a href="https://doi.org/10.1542/peds.2023-063752" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src3">Balk SJ et al. Preventing Excessive Noise Exposure in Infants, Children, and Adolescents. Pediatrics 2023;152(5):e2023063752</span></a></li>
+              <li><a href="https://doi.org/10.1542/peds.2013-3617" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src4">Hugh SC et al. Infant Sleep Machines and Hazardous Sound Pressure Levels. Pediatrics 2014;133(4):677–681</span></a></li>
+              <li><a href="https://pubmed.ncbi.nlm.nih.gov/33992973/" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src5">Hong SK et al. Hazardous sound outputs of white noise devices intended for infants. 2021 (PMID 33992973)</span></a></li>
+              <li><a href="https://www.nationwidechildrens.org/family-resources-education/700childrens/2014/04/infant-sleep-machines-may-damage-hearing" target="_blank" rel="noopener noreferrer"><span data-i18n="sleep.guide.src6">Nationwide Children's Hospital, Infant Sleep Machines May Damage Hearing</span></a></li>
+            </ul>
+            <p class="src-foot" data-i18n="sleep.guide.footnote">* 7피트(약 2 m) 기준은 AAP·ASHA 권고를 인용한 소아청각 임상 안내(Coryell Health, Henry Ford Health, UPMC 등)에서 널리 쓰이는 수치입니다.</p>
+            <p class="guide-disclaimer" data-i18n="sleep.guide.disclaimer">이 내용은 일반 정보이며 의학적 조언이 아닙니다. 아기 청력·수면 문제가 걱정된다면 소아청소년과 전문의와 상담하세요.</p>
+          </div>
+        </details>
+
+        <p class="sleep-note"><span data-i18n="sleep.note">화면이 꺼지거나 다른 앱으로 전환되면 브라우저가 소리를 멈출 수 있어요. ‘화면 켜둠’을 켜 두면 더 안정적이에요.</span> <button class="link-btn js-wake" type="button" data-i18n="sleep.note.wake">화면 켜둠 켜기</button></p>
+      </div>
+    </section>
+
+    <!-- ============================ 2. 시각 타이머 ============================ -->
+    <section class="panel panel-timer" id="panel-timer" role="tabpanel" aria-labelledby="tab-timer">
+      <header class="timer-intro">
+        <p class="eyebrow" data-i18n="timer.eyebrow">시각 타이머 · VISUAL TIMER</p>
+        <h1 class="page-title" data-i18n="timer.title">한눈에 보이는 시간</h1>
+        <p class="page-sub" data-i18n="timer.sub">색이 줄어들수록 시간이 가고 있어요. 남은 시간을 숫자와 색으로 함께 보여줘요.</p>
+      </header>
+
+      <div class="timer-layout">
+        <div class="timer-card">
+          <div class="dial-wrap">
+            <svg id="timer-dial" class="timer-dial" viewBox="0 0 320 320" role="img" aria-label="남은 시간 원형 게이지" data-i18n-attr="aria-label:timer.dial.aria">
+              <defs>
+                <linearGradient id="dialGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop id="dialStopA" offset="0" stop-color="#FF9FB8"/>
+                  <stop id="dialStopB" offset="1" stop-color="#FFB58F"/>
+                </linearGradient>
+                <filter id="dialSoft" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#7C5CFF" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+              <circle class="dial-track" cx="160" cy="160" r="132"></circle>
+              <circle class="dial-dots" cx="160" cy="160" r="144" fill="none" stroke="#C9BDF2" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="1.5 73.9" opacity="0.55"></circle>
+              <path id="dial-remaining" class="dial-remaining" d="" fill="url(#dialGrad)" filter="url(#dialSoft)"></path>
+            </svg>
+            <div class="dial-center">
+              <span class="dial-status" id="timer-status">준비됨</span>
+              <span class="dial-time" id="timer-display" role="timer" aria-live="off">05:00</span>
+              <span class="dial-sub" id="timer-sub">5분 · 아이 시간</span>
+            </div>
+          </div>
+
+          <div class="timer-controls">
+            <button class="btn-primary" id="timer-start" type="button" data-i18n="timer.start">시작</button>
+            <button class="btn-ghost" id="timer-plus" type="button" data-i18n="timer.plus">+1분</button>
+            <button class="btn-ghost" id="timer-reset" type="button" data-i18n="timer.reset">초기화</button>
+          </div>
+          <p class="timer-live sr-only" id="timer-live" aria-live="polite"></p>
+        </div>
+
+        <div class="timer-side">
+          <section class="side-card">
+            <h2 class="side-title" data-i18n="timer.kids.title">아이에게 “5분만 더!”</h2>
+            <div class="preset-row">
+              <button class="chip preset-chip" type="button" data-seconds="60" data-kind="kid" data-preset="kid-1" aria-pressed="false" data-i18n="timer.kids.1">1분</button>
+              <button class="chip preset-chip" type="button" data-seconds="300" data-kind="kid" data-preset="kid-5" aria-pressed="true" data-i18n="timer.kids.5">5분만 더!</button>
+              <button class="chip preset-chip" type="button" data-seconds="600" data-kind="kid" data-preset="kid-10" aria-pressed="false" data-i18n="timer.kids.10">10분</button>
+              <button class="chip preset-chip" type="button" data-seconds="900" data-kind="kid" data-preset="kid-15" aria-pressed="false" data-i18n="timer.kids.15">15분</button>
+            </div>
+
+            <h2 class="side-title side-title-gap" data-i18n="timer.focus.title">집중 시간</h2>
+            <div class="preset-row">
+              <button class="chip preset-chip" type="button" data-seconds="1500" data-kind="focus" data-preset="focus-25" aria-pressed="false" data-i18n="timer.focus.25">25분 집중</button>
+              <button class="chip preset-chip" type="button" data-seconds="3000" data-kind="focus" data-preset="focus-50" aria-pressed="false" data-i18n="timer.focus.50">50분 집중</button>
+            </div>
+            <form class="custom-row" id="custom-form" novalidate>
+              <label class="sr-only" for="custom-min" data-i18n="timer.custom.label">직접 입력(분)</label>
+              <input id="custom-min" class="custom-input" type="number" inputmode="numeric" min="1" max="180" step="1" placeholder="예: 12" data-i18n-attr="placeholder:timer.custom.placeholder">
+              <button class="chip custom-btn" type="submit" data-i18n="timer.custom.apply">이 시간으로</button>
+            </form>
+          </section>
+
+          <section class="side-card">
+            <h2 class="side-title" data-i18n="timer.tag.title">무엇을 하나요?</h2>
+            <div class="preset-row tag-row" role="group" aria-label="집중 태그" data-i18n-attr="aria-label:timer.tag.title">
+              <button class="chip tag-chip" type="button" data-tag="study" aria-pressed="true" data-i18n="timer.tag.study">공부</button>
+              <button class="chip tag-chip" type="button" data-tag="work" aria-pressed="false" data-i18n="timer.tag.work">업무</button>
+              <button class="chip tag-chip" type="button" data-tag="kids" aria-pressed="false" data-i18n="timer.tag.kids">아이 정리</button>
+              <button class="chip tag-chip" type="button" data-tag="read" aria-pressed="false" data-i18n="timer.tag.read">독서</button>
+              <button class="chip tag-chip" type="button" data-tag="other" aria-pressed="false" data-i18n="timer.tag.other">기타</button>
+            </div>
+
+            <h2 class="side-title side-title-gap" data-i18n="timer.alert.title">완료 알림</h2>
+            <div class="check-row">
+              <label class="check-chip"><input type="checkbox" id="opt-sound" checked><span data-i18n="timer.alert.sound">부드러운 알림음</span></label>
+              <label class="check-chip"><input type="checkbox" id="opt-flash" checked><span data-i18n="timer.alert.flash">화면 깜빡임</span></label>
+            </div>
+          </section>
+
+          <section class="log-card" aria-labelledby="log-title">
+            <div class="log-head">
+              <h2 class="side-title" id="log-title" data-i18n="log.title">오늘의 집중</h2>
+              <span class="log-date" id="log-date"></span>
+            </div>
+            <div class="log-stats">
+              <div class="log-stat"><strong id="log-minutes">0</strong><span data-i18n="log.minutes">분</span></div>
+              <div class="log-stat"><strong id="log-sessions">0</strong><span data-i18n="log.sessions">세션</span></div>
+            </div>
+            <div class="log-tags" id="log-tags"></div>
+            <p class="log-empty" id="log-empty" data-i18n="log.empty">아직 기록이 없어요. 집중 프리셋으로 타이머를 끝내면 여기에 쌓여요.</p>
+            <p class="log-note" data-i18n="log.note">기록은 이 브라우저(localStorage)에만 저장돼요. 회원가입이나 서버 전송은 없어요.</p>
+            <button class="log-clear" id="log-clear" type="button" data-i18n="log.clear">오늘 기록 지우기</button>
+          </section>
+        </div>
+      </div>
+
+      <footer class="site-footer" id="site-footer">
+        <div id="monetization-slot" class="mono-slot" hidden></div>
+        <section class="about-card">
+          <h2 data-i18n="footer.about.title">하루숨은?</h2>
+          <p data-i18n="footer.about.body">자는 밤의 백색소음기, 집중하는 낮의 시각 타이머, 흐르는 시간을 보여주는 플립 탁상시계를 하나로 모은 무료 웹툴이에요. 설치·회원가입 없이 브라우저에서 바로 쓰고, 모든 소리는 기기 안에서 실시간으로 합성되며 어떤 데이터도 서버로 보내지 않아요.</p>
+        </section>
+        <section class="faq" id="faq">
+          <h2 class="faq-title" data-i18n="faq.title">자주 묻는 질문</h2>
+          <details class="faq-item"><summary><span data-i18n="faq.q1">백색소음은 아기에게 안전한가요?</span></summary><p data-i18n="faq.a1">거리·볼륨·시간을 지키면 수면 보조 도구로 쓸 수 있어요. AAP는 기기를 아기에게서 멀리 두고, 볼륨을 낮추고, 사용 시간을 8시간 미만으로 제한하도록 권고합니다. 아기 귀 위치에서 50 dB 이하를 목표로 하고 최대 볼륨은 쓰지 마세요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q2">어떤 소리부터 들려주면 좋을까요?</span></summary><p data-i18n="faq.a2">정답은 없어요. 핑크·브라운 노이즈는 고주파가 적어 부드럽게 들리고, 빗소리·파도·심장소리는 수면 루틴으로 쓰기 좋아요. 아이가 놀라지 않는 소리부터 작은 볼륨으로 시작해 보세요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q3">음원 파일을 다운로드하나요?</span></summary><p data-i18n="faq.a3">아니요. 모든 소리는 브라우저의 Web Audio API로 기기 안에서 실시간 합성해요. 음원 파일이 없어서 페이지가 가볍고, 서버로 아무 데이터도 보내지 않아요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q4">화면을 끄면 소리가 계속되나요?</span></summary><p data-i18n="faq.a4">브라우저와 기기 설정에 따라 달라요. 화면이 꺼지거나 다른 앱으로 전환되면 브라우저가 소리를 멈출 수 있어요. 상단의 ‘화면 켜둠’(Wake Lock)을 켜 두거나, 브라우저 메뉴에서 ‘홈 화면에 추가’로 설치해 두면 더 안정적이에요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q5">시각 타이머는 어떻게 쓰나요?</span></summary><p data-i18n="faq.a5">아이에게는 ‘5분만 더!’ 같은 짧은 프리셋을, 어른 집중에는 25분·50분 또는 직접 입력을 쓰세요. 남은 시간이 색깔 원으로 줄어들어 한눈에 남은 시간을 알 수 있고, 끝나면 알림음이나 화면 깜빡임으로 알려줘요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q6">집중 기록은 어디에 저장되나요?</span></summary><p data-i18n="faq.a6">이 브라우저의 localStorage에만 저장돼요. 회원가입이나 서버 전송은 없고, ‘오늘 기록 지우기’로 언제든 지울 수 있어요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q7">플립시계는 어디에 두면 좋나요?</span></summary><p data-i18n="faq.a7">아이패드·태블릿·서브모니터를 거치대에 세워 시계 화면으로 띄워 두세요. ‘전체화면’ 버튼으로 꽉 차게 볼 수 있고, 미니 버튼으로 백색소음을 바로 켜고 끌 수 있어요.</p></details>
+          <details class="faq-item"><summary><span data-i18n="faq.q8">백색소음을 매일 밤 켜 두어도 되나요?</span></summary><p data-i18n="faq.a8">소아과 의사들은 낮잠 재우기나 낯선 곳에서처럼 필요할 때만 쓰고, 깨어 있을 때는 끄기를 권해요. 아기가 스스로 잠드는 힘을 기르도록 사용 시간을 조금씩 줄여 보세요.</p></details>
+        </section>
+        <p class="footer-safety" data-i18n="footer.safety">아기에게 들려줄 땐 작게, 멀리, 짧게. 이 페이지는 일반 정보이며 의학적 조언이 아닙니다.</p>
+        <p class="footer-copy" data-i18n="footer.copy">© 2026 하루숨 · KJI Studio · 무료 웹툴</p>
+      </footer>
+    </section>
+
+    <!-- ============================ 3. 플립 탁상시계 ============================ -->
+    <section class="panel panel-clock" id="panel-clock" role="tabpanel" aria-labelledby="tab-clock" hidden>
+      <div class="clock-stage">
+        <p class="clock-date" id="clock-date" aria-live="off"></p>
+        <div class="flip-clock" id="flip-clock" role="timer" aria-label="현재 시간" data-i18n-attr="aria-label:clock.clockAria"></div>
+        <p class="clock-seconds"><span id="clock-seconds">00</span><span class="clock-sec-label" data-i18n="clock.seconds">초</span></p>
+        <div class="clock-actions">
+          <button class="clock-btn" id="clock-noise" type="button" aria-pressed="false">
+            <span class="cn-dot" aria-hidden="true"></span><span id="clock-noise-label">백색소음 켜기</span>
+          </button>
+          <button class="clock-btn" id="clock-fullscreen" type="button">
+            <span aria-hidden="true">⛶</span><span data-i18n="clock.fullscreen">전체화면으로 보기</span>
+          </button>
+        </div>
+        <p class="clock-hint" data-i18n="clock.hint">아이패드·태블릿·서브모니터에 세워 두고 쓰는 큰 플립 탁상시계예요. 미니 버튼으로 바로 백색소음을 켤 수 있어요.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="flash-overlay" id="flash-overlay" aria-hidden="true"></div>
+
+  <noscript>
+    <p class="noscript-note">하루숨의 백색소음 합성과 타이머는 JavaScript로 동작해요. 브라우저에서 JavaScript를 켜 주세요.</p>
+  </noscript>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="noise.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
