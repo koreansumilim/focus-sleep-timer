@@ -106,6 +106,21 @@ a:hover { color: #5a45b8; }
 .h-btn.lang-btn { min-width: 44px; justify-content: center; font-weight: 800; letter-spacing: 0.02em; }
 .h-btn.is-unsupported { opacity: 0.55; }
 
+/* Add to Home Screen button (a2hs.js) — header, matches .h-btn */
+.app-header .a2hs-slot { display: inline-flex; }
+.app-header .a2hs-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 13px;
+  border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72);
+  font-size: 13px; font-weight: 700; color: var(--ink-2); white-space: nowrap; box-shadow: none;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: transform 0.18s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.app-header .a2hs-btn:hover { transform: translateY(-1px); border-color: var(--line-strong); color: var(--ink); }
+body[data-mode="sleep"] .app-header .a2hs-btn { background: rgba(22, 21, 34, 0.8); border-color: #24223A; color: #8F8AAB; }
+body[data-mode="sleep"] .app-header .a2hs-btn:hover { color: #CDC6E6; border-color: #35325A; }
+.a2hs-overlay { --a2hs-sheet-bg: #FFFFFF; --a2hs-sheet-ink: var(--ink); --a2hs-cta-bg: var(--accent); --a2hs-cta-ink: #FFFFFF; --a2hs-focus: rgba(123, 99, 217, 0.55); }
+body[data-mode="sleep"] .a2hs-overlay { --a2hs-sheet-bg: #171622; --a2hs-sheet-ink: #E7E2F6; --a2hs-cta-bg: #8B78C4; --a2hs-cta-ink: #14121E; --a2hs-focus: #FFCBDE; }
+
 .np-pill {
   display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px;
   border-radius: 999px; border: 1px solid rgba(123, 99, 217, 0.26);
@@ -562,6 +577,8 @@ body[data-mode="clock"] .aurora { background: linear-gradient(180deg, #EFE7FF 0%
   .h-btn { height: 38px; padding: 0 10px; }
   .h-btn .h-label { display: none; }
   .h-btn.lang-btn { min-width: 42px; padding: 0 10px; }
+  .app-header .a2hs-btn { height: 38px; padding: 0 10px; }
+  .app-header .a2hs-label { display: none; }
   .np-pill { height: 38px; padding: 0 11px; }
   .np-pill .np-text { display: none; }
 

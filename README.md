@@ -17,6 +17,7 @@
 | `app.js` | 모드 전환 · 타이머 · 플립시계 · 집중 기록 · Wake Lock |
 | `noise.js` | Web Audio 합성 엔진 + 타이머 알림음 |
 | `i18n.js` | 한국어/영어 텍스트 사전 |
+| `a2hs.js` | 「홈 화면에 추가」 버튼 공통 모듈(`projects/shared/a2hs.js`와 동일) — 헤더에 작은 버튼 1개, ko/en 토글 연동 |
 | `config.js` | 사이트 URL · (꺼져 있는) 수익화/가이드 슬롯 |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA |
 | `tests/verify.py` | 로컬 Playwright 전수 검증 (`python3 tests/verify.py`) |
@@ -31,3 +32,18 @@
 - Nationwide Children's Hospital, *Infant Sleep Machines May Damage Hearing*
 
 > 일반 정보이며 의학적 조언이 아닙니다.
+
+## 홈 화면에 추가 버튼 (`a2hs.js`)
+
+헤더 오른쪽(전체화면·언어 버튼 사이)에 **작은 `홈 화면에 추가` / `Add to Home Screen` 버튼 1개**가 보입니다(모바일에서는 아이콘만, 상시 설명글 없음). `#lang-btn`으로 언어를 바꾸면 `window.A2HS.setLang(lang)`이 라벨과 시트 문구를 함께 바꿉니다(아이폰 시트: `공유 버튼(□↑)을 누른 뒤 / '홈 화면에 추가'를 선택해 주세요.` · `Tap Share (□↑), then choose / 'Add to Home Screen'.`).
+수면 모드(다크)에서는 버튼·시트 모두 어두운 톤으로 바뀌고, 이미 홈 화면 앱(`standalone`)이면 자동 숨김됩니다.
+
+## 검증
+
+```bash
+cd projects/focus-sleep-timer
+python3 tests/verify.py        # 로컬 Playwright 전수 검증 100/100
+python3 tests/verify_a2hs.py   # 「홈 화면에 추가」 버튼 검증 54/54 (tests/report_a2hs.json)
+```
+
+- 2026-12-24 a2hs 검증 **54/54 통과**: 헤더 버튼 1개·390px 가로 스크롤 0·iPhone 2줄 시트 열림/닫기 3종·standalone 숨김 2종·beforeinstallprompt·KO/EN 토글 라벨·시트 연동·수면/시계 모드 노출·콘솔 에러 0·외부 요청 0.

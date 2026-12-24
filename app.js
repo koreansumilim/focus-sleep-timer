@@ -74,6 +74,7 @@
       });
     });
     document.documentElement.lang = lang;
+    if (window.A2HS && typeof window.A2HS.setLang === 'function') window.A2HS.setLang(lang);
     document.title = t('meta.title');
     var md = $('meta[name="description"]');
     if (md) md.setAttribute('content', t('meta.description'));
