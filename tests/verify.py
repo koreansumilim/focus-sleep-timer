@@ -459,8 +459,10 @@ def main():
             ck = page.evaluate("""() => {
                 const d = new Date();
                 const p = n => String(n).padStart(2, '0');
+                const wd = ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'];
                 return {
                     exp: p(d.getHours()) + p(d.getMinutes()),
+                    expDate: `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${wd[d.getDay()]}`,
                     val: Array.from(document.querySelectorAll('.flip-card')).map(c => c.dataset.value).join(''),
                     cards: document.querySelectorAll('.flip-card').length,
                     date: document.querySelector('#clock-date').textContent,
@@ -470,7 +472,7 @@ def main():
             check("clock.enter", "플립 탁상시계: 카드 4장 · 현재 시각 HH:MM · 날짜(한국어) · 초",
                   ck["cards"] == 4 and ck["val"] == ck["exp"] and "2026년" in ck["date"] and "월" in ck["date"] and "요일" in ck["date"]
                   and ck["sec"].isdigit() and 0 <= int(ck["sec"]) <= 59, ck)
-            check("clock.date_format", "날짜 '2026년 12월 24일 목요일' 형식", ck["date"] == "2026년 12월 24일 목요일", ck["date"])
+            check("clock.date_format", "오늘 날짜 'YYYY년 M월 D일 요일' 형식", ck["date"] == ck["expDate"], ck["date"] + " / " + ck["expDate"])
             check("clock.mini_btn_initial", "백색소음 미니 버튼 초기 '켜기'", T(page, "#clock-noise-label") == "백색소음 켜기"
                   and page.get_attribute("#clock-noise", "aria-pressed") == "false")
             no_overflow(page, "desktop-clock")
